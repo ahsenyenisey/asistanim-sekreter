@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistanım Prototip</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-2: #16203a;
+    --panel: rgba(255,255,255,.055);
+    --panel-solid: #1b2440;
+    --line: rgba(148,163,184,.22);
+    --ink: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #818cf8;
+    --accent-strong: #4f46e5;
+    --shadow: 0 30px 70px rgba(2,6,23,.6);
+    --radius: 16px;
+  }
+  :root[data-theme="light"] {
+    --bg: #eef1f8;
+    --bg-2: #e3e8f4;
+    --panel: rgba(15,23,42,.045);
+    --panel-solid: #ffffff;
+    --line: rgba(15,23,42,.14);
+    --ink: #0f172a;
+    --muted: #55617a;
+    --accent: #4f46e5;
+    --accent-strong: #4338ca;
+    --shadow: 0 24px 56px rgba(15,23,42,.18);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image: radial-gradient(1100px 700px at 12% -10%, rgba(79,70,229,.28), transparent 60%),
+                      radial-gradient(900px 700px at 98% 110%, rgba(99,102,241,.2), transparent 60%),
+                      linear-gradient(180deg, var(--bg), var(--bg-2));
+    background-attachment: fixed;
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 16px 56px; }
+
+  header.top {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    align-items: baseline; justify-content: space-between;
+    margin-bottom: 26px;
+  }
+  .brand h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+  .brand p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .kicker {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  button, .btn {
+    font: inherit; font-size: 14px; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 999px; padding: 8px 15px; cursor: pointer;
+    transition: background .15s, border-color .15s, transform .08s;
+  }
+  button:hover { background: rgba(129,140,248,.18); border-color: var(--accent); }
+  button:active { transform: translateY(1px); }
+  button[aria-pressed="true"], button.primary {
+    background: var(--accent-strong); border-color: var(--accent-strong); color: #fff;
+  }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .stage {
+    display: grid; grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+    gap: 38px; align-items: start;
+  }
+
+  /* --- telefon --- */
+  .device-col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .device {
+    position: relative; width: auto; max-width: 100%;
+    height: min(70vh, 760px);
+    aspect-ratio: 1170 / 2532;
+    background: #0a0e1a; border: 1px solid rgba(148,163,184,.4);
+    border-radius: 44px; padding: 10px; box-shadow: var(--shadow);
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 35px; overflow: hidden; background: #fff;
+  }
+  .screen img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .screen img.leaving { animation: fadeOut .28s ease forwards; }
+  .screen img.entering { animation: fadeIn .28s ease forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: scale(1.012); } to { opacity: 1; transform: none; } }
+  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+
+  /* Ekran görüntüleri durum çubuğu içermediği için çentik çizilmiyor. */
+  .notch { display: none; }
+
+  .hotspot {
+    position: absolute; border: 0; padding: 0; background: transparent;
+    border-radius: 12px; cursor: pointer; z-index: 5;
+  }
+  .hotspot:hover, .hotspot:focus-visible {
+    background: rgba(79,70,229,.17);
+    box-shadow: inset 0 0 0 2px rgba(79,70,229,.75);
+    outline: none;
+  }
+  body.show-hints .hotspot {
+    background: rgba(79,70,229,.14);
+    box-shadow: inset 0 0 0 2px rgba(79,70,229,.55);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+  .ripple {
+    position: absolute; z-index: 7; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+    border-radius: 50%; background: rgba(79,70,229,.45); pointer-events: none;
+    animation: ripple .5s ease-out forwards;
+  }
+  @keyframes ripple { to { transform: scale(2.1); opacity: 0; } }
+
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .counter { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; min-width: 54px; text-align: center; }
+
+  /* --- açıklama paneli --- */
+  .info {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px 26px;
+    backdrop-filter: blur(8px);
+  }
+  .info .step { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+  .info h2 { margin: 8px 0 10px; font-size: 30px; letter-spacing: -.02em; }
+  .info p.lead { margin: 0 0 16px; color: var(--ink); opacity: .9; }
+  .info ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .info ul li { margin-bottom: 7px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .tag {
+    font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px;
+  }
+  .hint-line {
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13px;
+  }
+  .hint-line b { color: var(--ink); font-weight: 600; }
+
+  /* --- ekran şeridi --- */
+  .strip { margin-top: 34px; }
+  .strip h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+  .thumbs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; }
+  .thumb {
+    flex: 0 0 auto; width: 70px; padding: 0; border-radius: 10px; overflow: hidden;
+    border: 2px solid transparent; background: none; cursor: pointer; line-height: 0;
+    opacity: .55; transition: opacity .15s, border-color .15s, transform .15s;
+  }
+  .thumb img { width: 100%; display: block; aspect-ratio: 1170/2532; object-fit: cover; object-position: top; }
+  .thumb:hover { opacity: .9; transform: translateY(-2px); }
+  .thumb[aria-current="true"] { opacity: 1; border-color: var(--accent); }
+
+  footer.foot { margin-top: 38px; color: var(--muted); font-size: 13px; text-align: center; }
+  footer.foot a { color: var(--accent); }
+
+  @media (max-width: 880px) {
+    .stage { grid-template-columns: 1fr; gap: 24px; }
+    .device-col { order: 1; }
+    .info { order: 2; }
+    .info h2 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="kicker">Mobil Programlama · Dönem Projesi</span>
+      <h1>Asistanım — tıklanabilir prototip</h1>
+      <p>Gerçek uygulamadan alınmış ekranlar. Telefonun üzerine tıklayarak gezinebilirsiniz.</p>
+    </div>
+    <div class="top-actions">
+      <button id="hintBtn" aria-pressed="false">Tıklanabilir alanları göster</button>
+      <button id="themeBtn">Koyu tema</button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="device-col">
+      <div class="device">
+        <div class="screen" id="screen">
+          <img id="shot" alt="">
+          <div class="notch"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="backBtn" title="Geri (Backspace)">← Geri</button>
+        <button id="prevBtn" title="Önceki ekran (←)">Önceki</button>
+        <span class="counter" id="counter">1 / 11</span>
+        <button id="nextBtn" title="Sonraki ekran (→)">Sonraki</button>
+        <button id="playBtn" class="primary" title="Otomatik tur (boşluk)">▶ Otomatik tur</button>
+      </div>
+    </div>
+
+    <section class="info" aria-live="polite">
+      <div class="step" id="infoStep">01 / 11</div>
+      <h2 id="infoTitle">—</h2>
+      <p class="lead" id="infoLead">—</p>
+      <ul id="infoList"></ul>
+      <div class="tags" id="infoTags"></div>
+      <div class="hint-line" id="infoHint"></div>
+    </section>
+  </div>
+
+  <section class="strip">
+    <h3>Tüm ekranlar</h3>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <footer class="foot">
+    Flutter · Dart · SQLite · Claude API —
+    <a href="https://github.com/ahsenyenisey/asistanim-sekreter" target="_blank" rel="noopener">github.com/ahsenyenisey/asistanim-sekreter</a>
+  </footer>
+</div>
+
+<script>
+// Ekran tanımları. hotspots: yüzde cinsinden [sol, üst, genişlik, yükseklik] + hedef ekran.
+const SCREENS = [
+  {
+    id: "bugun", file: "img/01-bugun.png", dark: "koyu-bugun",
+    title: "Bugün paneli",
+    lead: "Uygulama açıldığında günün tamamı tek ekranda: gecikmiş işler, bugünün hatırlatmaları ve devam eden süreçler.",
+    points: [
+      "Üstteki dört sayaç SQLite'tan canlı hesaplanıyor",
+      "Gecikmiş kayıtlar ayrı başlıkta kırmızı ile uyarıyor",
+      "Asistan kısayolu doğrudan sohbet ekranına götürüyor"
+    ],
+    tags: ["sqflite", "go_router"],
+    hint: "Sağ üstteki <b>dişli</b>, <b>Aç</b> düğmesi ve hatırlatma kartları tıklanabilir.",
+    hotspots: [
+      { x: 83, y: 1.8, w: 15, h: 5, to: "ayarlar" },
+      { x: 70, y: 24.8, w: 24, h: 4.4, to: "asistan" },
+      { x: 3, y: 38.3, w: 94, h: 7.7, to: "hatirlatma-editor" },
+      { x: 3, y: 53.7, w: 94, h: 7.7, to: "hatirlatma-editor" },
+      { x: 3, y: 63.4, w: 94, h: 7.7, to: "hatirlatma-editor" },
+      { x: 3, y: 73.1, w: 94, h: 7.7, to: "hatirlatma-editor" },
+      { x: 3, y: 88.5, w: 94, h: 4.3, to: "surec-detay" }
+    ]
+  },
+  {
+    id: "notlar", file: "img/02-notlar.png",
+    title: "Notlar",
+    lead: "Arama, sabitleme ve fotoğraf ekleme destekli not defteri. Her kayıt cihazdaki veritabanında tutuluyor.",
+    points: [
+      "Başlık ve içerikte anlık arama",
+      "Sabitlenen notlar listenin başında kalıyor",
+      "Kamera ve galeri erişimi (image_picker)"
+    ],
+    tags: ["sqflite", "image_picker"],
+    hint: "Bir <b>not kartına</b> tıklayın; editör açılır.",
+    hotspots: [
+      { x: 3, y: 9.0, w: 94, h: 10.1, to: "not-editor" },
+      { x: 3, y: 21.1, w: 94, h: 12.2, to: "not-editor" },
+      { x: 3, y: 35.3, w: 94, h: 12.2, to: "not-editor" }
+    ]
+  },
+  {
+    id: "not-editor", file: "img/03-not-editor.png", nested: true,
+    title: "Not editörü",
+    lead: "Başlık, içerik ve isteğe bağlı görsel. Kaydedilen not anında SQLite'a yazılıyor.",
+    points: [
+      "Kamera veya galeriden fotoğraf ekleme",
+      "Oluşturma ve güncelleme zamanı kayıt altında",
+      "Silme işlemi onay kutusuyla korunuyor"
+    ],
+    tags: ["sqflite", "image_picker"],
+    hint: "Listeye dönmek için <b>← Geri</b>."
+  },
+  {
+    id: "hatirlatmalar", file: "img/04-hatirlatmalar.png",
+    title: "Hatırlatmalar",
+    lead: "Kurulan her hatırlatma için cihazda yerel bildirim zamanlanıyor; bildirim kimliği veritabanında saklanıyor.",
+    points: [
+      "Bekleyen / tamamlanan ayrımı",
+      "Gecikmiş kayıtlar kırmızı rozetle işaretleniyor",
+      "Bildirim izni yoksa kullanıcı açıkça uyarılıyor"
+    ],
+    tags: ["flutter_local_notifications", "timezone"],
+    hint: "Bir <b>hatırlatma kartına</b> tıklayın.",
+    hotspots: [
+      { x: 3, y: 8.1, w: 94, h: 8.7, to: "hatirlatma-editor" },
+      { x: 3, y: 18.8, w: 94, h: 10.8, to: "hatirlatma-editor" },
+      { x: 3, y: 31.6, w: 94, h: 10.8, to: "hatirlatma-editor" },
+      { x: 3, y: 44.4, w: 94, h: 8.7, to: "hatirlatma-editor" }
+    ]
+  },
+  {
+    id: "hatirlatma-editor", file: "img/05-hatirlatma-editor.png", nested: true,
+    title: "Hatırlatma kurma",
+    lead: "Tarih-saat seçicinin yanında «+1 saat», «+3 saat», «Yarın 09:00» gibi hızlı seçenekler var.",
+    points: [
+      "Geçmiş bir zaman seçilirse kullanıcı uyarılıyor",
+      "Kayıt güncellenince eski bildirim iptal edilip yenisi kuruluyor",
+      "Bildirim kimliği veritabanında tutuluyor"
+    ],
+    tags: ["flutter_local_notifications"],
+    hint: "Listeye dönmek için <b>← Geri</b>."
+  },
+  {
+    id: "surecler", file: "img/06-surecler.png",
+    title: "Süreçler",
+    lead: "Vize başvurusu, staj başvurusu gibi çok adımlı işler ilerleme çubuğuyla takip ediliyor.",
+    points: [
+      "Aktif / biten / tümü filtreleri",
+      "Tamamlanan adım sayısı süreç kartında görünüyor"
+    ],
+    tags: ["ilişkisel şema", "foreign key"],
+    hint: "Bir <b>süreç kartına</b> tıklayın.",
+    hotspots: [
+      { x: 3, y: 8.1, w: 94, h: 13, to: "surec-detay" },
+      { x: 3, y: 23.0, w: 94, h: 13, to: "surec-detay" }
+    ]
+  },
+  {
+    id: "surec-detay", file: "img/07-surec-detay.png", nested: true,
+    title: "Süreç detayı",
+    lead: "Adımlar ayrı bir tabloda tutuluyor ve süreçle foreign key üzerinden ilişkilendiriliyor.",
+    points: [
+      "Süreç silindiğinde adımlar ON DELETE CASCADE ile siliniyor",
+      "Adım ekleme ve işaretleme tek transaction içinde",
+      "Durum: aktif / bitti / arşiv"
+    ],
+    tags: ["FK + CASCADE", "transaction"],
+    hint: "Listeye dönmek için <b>← Geri</b>."
+  },
+  {
+    id: "asistan", file: "img/08-asistan.png", dark: "koyu-asistan",
+    title: "Asistan",
+    lead: "«Yarın 09:00 vize harcını yatırmayı hatırlat» cümlesi doğrudan kayda dönüşüyor.",
+    points: [
+      "Claude Messages API'den JSON şemasına uygun yanıt",
+      "Dönen eylemler veritabanına yazılıp bildirim kuruluyor",
+      "«Bugünümü özetle» günün planını derliyor",
+      "API anahtarı yoksa çevrimdışı Türkçe ayrıştırıcı devrede"
+    ],
+    tags: ["Claude API", "json_schema", "çevrimdışı NLP"],
+    hint: "Koyu temadaki hâli için sağ üstteki <b>tema</b> düğmesini kullanın."
+  },
+  {
+    id: "ayarlar", file: "img/09-ayarlar.png", nested: true,
+    title: "Ayarlar",
+    lead: "API anahtarı cihazın güvenli deposunda (Keychain / Keystore) saklanıyor, kod içinde tutulmuyor.",
+    points: [
+      "Model seçimi ve sesli okuma tercihi",
+      "Anahtar yoksa çevrimdışı Türkçe ayrıştırıcı devreye giriyor",
+      "Tüm veriler JSON olarak dışa aktarılıp geri yüklenebiliyor"
+    ],
+    tags: ["flutter_secure_storage", "share_plus", "flutter_tts"],
+    hint: "Geri dönmek için <b>← Geri</b>."
+  },
+  {
+    id: "koyu-bugun", file: "img/10-koyu-bugun.png", light: "bugun",
+    title: "Koyu tema · Bugün",
+    lead: "Arayüz cihazın sistem temasını takip ediyor; renk paleti tek bir tema dosyasından yönetiliyor.",
+    points: [
+      "Açık ve koyu için ayrı ColorScheme tanımı",
+      "Tüm ekranlar aynı ortak bileşenleri kullanıyor"
+    ],
+    tags: ["ThemeMode.system"],
+    hint: "Açık temaya dönmek için <b>tema</b> düğmesi.",
+    hotspots: [
+      { x: 83, y: 1.8, w: 15, h: 5, to: "ayarlar" },
+      { x: 70, y: 24.8, w: 24, h: 4.4, to: "koyu-asistan" }
+    ]
+  },
+  {
+    id: "koyu-asistan", file: "img/11-koyu-asistan.png", light: "asistan",
+    title: "Koyu tema · Asistan",
+    lead: "Sohbet balonları, girdi alanı ve sekme çubuğu da aynı tema değişkenlerinden besleniyor.",
+    points: [
+      "Renkler tek bir AppColors tanımından geliyor",
+      "Ekran kodunda sabit renk kullanılmıyor"
+    ],
+    tags: ["AppColors", "ThemeData"],
+    hint: "Açık temaya dönmek için <b>tema</b> düğmesi."
+  }
+];
+
+// Alt sekme çubuğu her ana ekranda aynı yerde.
+const TABS = ["bugun", "notlar", "hatirlatmalar", "surecler", "asistan"];
+const DARK_TABS = ["koyu-bugun", "notlar", "hatirlatmalar", "surecler", "koyu-asistan"];
+
+SCREENS.forEach(s => {
+  if (s.nested) return;
+  const targets = s.id.startsWith("koyu") ? DARK_TABS : TABS;
+  s.hotspots = (s.hotspots || []).concat(
+    targets.map((to, i) => ({ x: i * 20, y: 93.1, w: 20, h: 6.9, to, tab: true }))
+  );
+});
+
+const byId = Object.fromEntries(SCREENS.map(s => [s.id, s]));
+const TOUR = ["bugun", "notlar", "not-editor", "hatirlatmalar", "hatirlatma-editor",
+              "surecler", "surec-detay", "asistan", "ayarlar", "koyu-bugun", "koyu-asistan"];
+
+const el = {
+  screen: document.getElementById("screen"),
+  shot: document.getElementById("shot"),
+  counter: document.getElementById("counter"),
+  step: document.getElementById("infoStep"),
+  title: document.getElementById("infoTitle"),
+  lead: document.getElementById("infoLead"),
+  list: document.getElementById("infoList"),
+  tags: document.getElementById("infoTags"),
+  hint: document.getElementById("infoHint"),
+  thumbs: document.getElementById("thumbs")
+};
+
+let current = "bugun";
+let history = [];
+let playing = false;
+let timer = null;
+
+function render(id, opts = {}) {
+  const s = byId[id];
+  if (!s) return;
+  if (!opts.silent && current !== id) history.push(current);
+  current = id;
+
+  el.shot.src = s.file;
+  el.shot.alt = s.title + " ekranı";
+  el.shot.classList.remove("entering");
+  void el.shot.offsetWidth;
+  el.shot.classList.add("entering");
+
+  el.screen.querySelectorAll(".hotspot").forEach(h => h.remove());
+  (s.hotspots || []).forEach(h => {
+    const b = document.createElement("button");
+    b.className = "hotspot";
+    b.style.cssText = `left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%`;
+    b.setAttribute("aria-label", (byId[h.to] ? byId[h.to].title : h.to) + " ekranına git");
+    b.addEventListener("click", ev => {
+      const r = el.screen.getBoundingClientRect();
+      const dot = document.createElement("span");
+      dot.className = "ripple";
+      dot.style.left = (ev.clientX - r.left) + "px";
+      dot.style.top = (ev.clientY - r.top) + "px";
+      el.screen.appendChild(dot);
+      setTimeout(() => dot.remove(), 500);
+      stop();
+      render(h.to);
+    });
+    el.screen.appendChild(b);
+  });
+
+  const n = TOUR.indexOf(id) + 1;
+  el.counter.textContent = `${n} / ${TOUR.length}`;
+  el.step.textContent = String(n).padStart(2, "0") + " / " + TOUR.length;
+  el.title.textContent = s.title;
+  el.lead.textContent = s.lead;
+  el.list.innerHTML = s.points.map(p => `<li>${p}</li>`).join("");
+  el.tags.innerHTML = s.tags.map(t => `<span class="tag">${t}</span>`).join("");
+  el.hint.innerHTML = s.hint || "";
+
+  el.thumbs.querySelectorAll(".thumb").forEach(t =>
+    t.setAttribute("aria-current", String(t.dataset.id === id)));
+  document.getElementById("themeBtn").textContent = s.light ? "Açık tema" : "Koyu tema";
+  document.getElementById("themeBtn").disabled = !(s.dark || s.light);
+}
+
+function step(delta) {
+  const i = TOUR.indexOf(current);
+  const next = TOUR[(i + delta + TOUR.length) % TOUR.length];
+  render(next);
+}
+
+function goBack() {
+  if (!history.length) { step(-1); return; }
+  const prev = history.pop();
+  render(prev, { silent: true });
+}
+
+function play() {
+  playing = true;
+  document.getElementById("playBtn").textContent = "❚❚ Durdur";
+  timer = setInterval(() => {
+    const i = TOUR.indexOf(current);
+    render(TOUR[(i + 1) % TOUR.length]);
+  }, 3200);
+}
+function stop() {
+  playing = false;
+  document.getElementById("playBtn").textContent = "▶ Otomatik tur";
+  clearInterval(timer);
+}
+
+document.getElementById("nextBtn").onclick = () => { stop(); step(1); };
+document.getElementById("prevBtn").onclick = () => { stop(); step(-1); };
+document.getElementById("backBtn").onclick = () => { stop(); goBack(); };
+document.getElementById("playBtn").onclick = () => playing ? stop() : play();
+
+document.getElementById("hintBtn").onclick = e => {
+  const on = document.body.classList.toggle("show-hints");
+  e.currentTarget.setAttribute("aria-pressed", String(on));
+};
+
+document.getElementById("themeBtn").onclick = () => {
+  const s = byId[current];
+  const target = s.dark || s.light;
+  if (target) { stop(); render(target); }
+};
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "BUTTON" && e.key === " ") return;
+  if (e.key === "ArrowRight") { stop(); step(1); }
+  else if (e.key === "ArrowLeft") { stop(); step(-1); }
+  else if (e.key === "Backspace") { e.preventDefault(); stop(); goBack(); }
+  else if (e.key === " ") { e.preventDefault(); playing ? stop() : play(); }
+});
+
+// küçük önizlemeler
+TOUR.forEach(id => {
+  const s = byId[id];
+  const b = document.createElement("button");
+  b.className = "thumb";
+  b.dataset.id = id;
+  b.title = s.title;
+  b.innerHTML = `<img src="${s.file}" alt="${s.title}" loading="lazy">`;
+  b.onclick = () => { stop(); render(id); };
+  el.thumbs.appendChild(b);
+});
+
+render("bugun", { silent: true });
+</script>
+</body>
+</html>
