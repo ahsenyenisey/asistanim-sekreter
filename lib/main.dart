@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import 'db/app_database.dart';
 import 'screens/assistant_screen.dart';
+import 'screens/note_editor_screen.dart';
+import 'screens/notes_screen.dart';
 import 'screens/today_screen.dart';
 import 'services/notification_service.dart';
 import 'theme/app_theme.dart';
@@ -28,8 +30,14 @@ final appRouter = GoRouter(
       builder: (context, state, child) => RootTabs(location: state.uri.toString(), child: child),
       routes: [
         GoRoute(path: '/', builder: (context, state) => const TodayScreen()),
+        GoRoute(path: '/notlar', builder: (context, state) => const NotesScreen()),
         GoRoute(path: '/asistan', builder: (context, state) => const AssistantScreen()),
       ],
+    ),
+    GoRoute(
+      path: '/not/:id',
+      parentNavigatorKey: _rootNavigatorKey,
+      builder: (context, state) => NoteEditorScreen(id: state.pathParameters['id']!),
     ),
   ],
 );
