@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 const _tabs = [
   (path: '/', label: 'Bugün', icon: Icons.today_outlined, activeIcon: Icons.today),
+  (path: '/notlar', label: 'Notlar', icon: Icons.description_outlined, activeIcon: Icons.description),
   (path: '/asistan', label: 'Asistan', icon: Icons.auto_awesome_outlined, activeIcon: Icons.auto_awesome),
 ];
 
