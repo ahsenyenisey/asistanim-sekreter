@@ -34,7 +34,10 @@ class _RemindersScreenState extends State<RemindersScreen> {
 
   Future<void> _reload() async {
     final next = _repo.listReminders(includeDone: _showDone);
-    setState(() => _future = next);
+    // Ok fonksiyon atanan Future'ı döndürür; setState bunu hata sayar.
+    setState(() {
+      _future = next;
+    });
     await next;
   }
 
