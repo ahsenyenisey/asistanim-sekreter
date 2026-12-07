@@ -48,7 +48,7 @@ flowchart TD
 | Hatırlatmalar modülü | Hacer Cansevdi (@hacer00) | Bildirim gerçek cihazda geliyor |
 | Süreçler modülü + Ayarlar | Huriser Ergün (@Hurisser) | Adım takibi, ilerleme çubuğu, ayarların kalıcılığı |
 | Tanıtım (YouTube + blog) | Emine Ersöz (@erszemine) | Linkler ilerleme raporunda |
-| Haftalık raporlar, sunumlar | Huriser Ergün (@Hurisser) + Ahsen Yenisey (@ahsenyenisey) | docs/ altında |
+| Haftalık raporlar, sunumlar | Tüm ekip | docs/ altında |
 
 ## 4. Çalışma Kuralları
 
