@@ -4,13 +4,13 @@ Proje yürütücüsü tarafından haftalık güncellenir. Puanlama: 0 (yapılmad
 
 | Hafta | Üye | Atanan Görev | Durum | Puan | Not |
 |---|---|---|---|---|---|
-| 1 | Ahsen Yenisey | Konu seçimi, gereksinim analizi | Tamamlandı | 2 | Kişisel Sekreter AI seçildi |
-| 2 | Ahsen Yenisey | Kapsam dokümanı, org. şeması, GitHub reposu | Tamamlandı | 2 | |
-| 3 | Ahsen Yenisey | Proje iskeleti, SQLite katmanı, tema, navigasyon | Tamamlandı | 2 | Flutter/Dart ile kuruldu |
-| 4 | Ahsen Yenisey | Bugün paneli, Asistan (AI) ve servisleri, testler | Tamamlandı | 2 | 36 birim testi geçiyor |
-| 4 | Üye 2 | Notlar modülü + yedekleme servisi | Planlandı | – | |
-| 4 | Üye 3 | Hatırlatmalar modülü | Planlandı | – | |
-| 4 | Üye 4 | Süreçler modülü + Ayarlar ekranı | Planlandı | – | |
+| 1 | Ahsen Yenisey (@ahsenyenisey) | Konu seçimi, gereksinim analizi | Tamamlandı | 2 | Kişisel Sekreter AI seçildi |
+| 2 | Ahsen Yenisey (@ahsenyenisey) | Kapsam dokümanı, org. şeması, GitHub reposu | Tamamlandı | 2 | |
+| 3 | Ahsen Yenisey (@ahsenyenisey) | Proje iskeleti, SQLite katmanı, tema, navigasyon | Tamamlandı | 2 | Flutter/Dart ile kuruldu |
+| 4 | Ahsen Yenisey (@ahsenyenisey) | Bugün paneli, Asistan (AI) ve servisleri, testler | Tamamlandı | 2 | 36 birim testi geçiyor |
+| 4 | Emine Ersöz (@erszemine) | Notlar modülü + yedekleme servisi | Tamamlandı | – | Notlar ve yedekleme dosyaları pushlandı |
+| 4 | Hacer Cansevdi (@hacer00) | Hatırlatmalar modülü | Planlandı | – | |
+| 4 | Huriser Ergün (@Hurisser) | Süreçler modülü + Ayarlar ekranı | Planlandı | – | |
 | 5 | Tüm ekip | Cihaz testi, ekran görüntüleri | Planlandı | – | |
 | 6 | Tüm ekip | 1. tur sunum hazırlığı | Planlandı | – | |
 
@@ -18,7 +18,7 @@ Proje yürütücüsü tarafından haftalık güncellenir. Puanlama: 0 (yapılmad
 
 | Üye | Toplam Puan / Maks | Kod Katkısı (GitHub Contributors) | Değerlendirme |
 |---|---|---|---|
-| Ahsen Yenisey | – | – | – |
-| Üye 2 | – | – | – |
-| Üye 3 | – | – | – |
-| Üye 4 | – | – | – |
+| Ahsen Yenisey (@ahsenyenisey) | – | – | – |
+| Emine Ersöz (@erszemine) | – | – | – |
+| Hacer Cansevdi (@hacer00) | – | – | – |
+| Huriser Ergün (@Hurisser) | – | – | – |

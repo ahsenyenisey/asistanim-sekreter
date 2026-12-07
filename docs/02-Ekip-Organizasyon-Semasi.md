@@ -3,34 +3,32 @@
 **Proje:** Asistanım – Kişisel Sekreter AI
 **Ekip büyüklüğü:** 4 kişi
 
-> Not: Üye adlarının ve GitHub kullanıcı adlarının yanındaki boşluklar ekip kurulduğunda doldurulacaktır.
-
 ## 1. Ekip Üyeleri ve Roller
 
 | # | Üye | GitHub | Rol | Sorumlu olduğu modüller |
 |---|---|---|---|---|
 | 1 | **Ahsen Yenisey** | @ahsenyenisey | **Proje Yürütücüsü** + Mimari & Veri Katmanı | Proje iskeleti, tema/ortak bileşenler, SQLite katmanı, navigasyon, Bugün paneli, Asistan (AI) ve servisleri, testler, dokümantasyon |
-| 2 | _(ad soyad)_ | _(github)_ | Geliştirici – Notlar & Yedekleme | Notlar listesi, not editörü (kamera/galeri), JSON yedekleme servisi |
-| 3 | _(ad soyad)_ | _(github)_ | Geliştirici – Hatırlatmalar | Hatırlatma listesi, hatırlatma editörü (tarih-saat seçici, bildirim bağlama) |
-| 4 | _(ad soyad)_ | _(github)_ | Geliştirici – Süreçler & Ayarlar | Süreç listesi, süreç detayı (adım takibi), Ayarlar ekranı |
+| 2 | **Emine Ersöz** | @erszemine | Geliştirici – Notlar & Yedekleme | Notlar listesi, not editörü (kamera/galeri), JSON yedekleme servisi |
+| 3 | **Hacer Cansevdi** | @hacer00 | Geliştirici – Hatırlatmalar | Hatırlatma listesi, hatırlatma editörü (tarih-saat seçici, bildirim bağlama) |
+| 4 | **Huriser Ergün** | @Hurisser | Geliştirici – Süreçler & Ayarlar | Süreç listesi, süreç detayı (adım takibi), Ayarlar ekranı |
 
 Ek roller (modül sorumluluğuna ek olarak):
 
 | Rol | Üye | Görev |
 |---|---|---|
-| Proje Yürütücüsü | Ahsen Yenisey | Planlama, görev dağılımı, performans takibi, haftalık raporların derlenmesi |
-| Test & Kalite | Üye 3 | Her push öncesi `flutter analyze` + `flutter test`, cihaz testleri |
-| Halkla İlişkiler | Üye 2 | YouTube videosu, blog yazısı, tanıtım paylaşımları |
-| Dokümantasyon | Üye 4 | Haftalık rapor taslakları, sunum dosyaları, ekran görüntüleri |
+| Proje Yürütücüsü | Ahsen Yenisey (@ahsenyenisey) | Planlama, görev dağılımı, performans takibi, haftalık raporların derlenmesi |
+| Test & Kalite | Hacer Cansevdi (@hacer00) | Her push öncesi `flutter analyze` + `flutter test`, cihaz testleri |
+| Halkla İlişkiler | Emine Ersöz (@erszemine) | YouTube videosu, blog yazısı, tanıtım paylaşımları |
+| Dokümantasyon | Huriser Ergün (@Hurisser) | Haftalık rapor taslakları, sunum dosyaları, ekran görüntüleri |
 
 ## 2. Organizasyon Şeması
 
 ```mermaid
 flowchart TD
-    PY["Proje Yürütücüsü<br/>Ahsen Yenisey<br/>mimari · veri katmanı · AI asistan"]
-    U2["Üye 2<br/>Notlar & Yedekleme<br/>(Halkla İlişkiler)"]
-    U3["Üye 3<br/>Hatırlatmalar<br/>(Test & Kalite)"]
-    U4["Üye 4<br/>Süreçler & Ayarlar<br/>(Dokümantasyon)"]
+    PY["Proje Yürütücüsü<br/>Ahsen Yenisey (@ahsenyenisey)<br/>mimari · veri katmanı · AI asistan"]
+    U2["Üye 2<br/>Emine Ersöz (@erszemine)<br/>Notlar & Yedekleme<br/>(Halkla İlişkiler)"]
+    U3["Üye 3<br/>Hacer Cansevdi (@hacer00)<br/>Hatırlatmalar<br/>(Test & Kalite)"]
+    U4["Üye 4<br/>Huriser Ergün (@Hurisser)<br/>Süreçler & Ayarlar<br/>(Dokümantasyon)"]
 
     PY --> U2
     PY --> U3
@@ -41,16 +39,16 @@ flowchart TD
 
 | İş Kalemi | Sorumlu | Kabul Kriteri |
 |---|---|---|
-| Kapsam & iş planı, organizasyon şeması | Ahsen | Dokümanlar repoda, sunumda anlatıldı |
-| Proje iskeleti, tema, navigasyon | Ahsen | `flutter run` ile açılıyor |
-| SQLite katmanı (şema + repository) | Ahsen | Birim testleri geçiyor |
-| Bugün paneli | Ahsen | Günün verisi doğru listeleniyor |
-| Asistan (Claude + çevrimdışı ayrıştırıcı) | Ahsen | "Yarın 15:00 dişçi" → hatırlatma oluşuyor |
-| Notlar modülü + yedekleme | Üye 2 | CRUD + kamera/galeri + JSON dışa/içe aktarım |
-| Hatırlatmalar modülü | Üye 3 | Bildirim gerçek cihazda geliyor |
-| Süreçler modülü + Ayarlar | Üye 4 | Adım takibi, ilerleme çubuğu, ayarların kalıcılığı |
-| Tanıtım (YouTube + blog) | Üye 2 | Linkler ilerleme raporunda |
-| Haftalık raporlar, sunumlar | Üye 4 + Ahsen | docs/ altında |
+| Kapsam & iş planı, organizasyon şeması | Ahsen Yenisey (@ahsenyenisey) | Dokümanlar repoda, sunumda anlatıldı |
+| Proje iskeleti, tema, navigasyon | Ahsen Yenisey (@ahsenyenisey) | `flutter run` ile açılıyor |
+| SQLite katmanı (şema + repository) | Ahsen Yenisey (@ahsenyenisey) | Birim testleri geçiyor |
+| Bugün paneli | Ahsen Yenisey (@ahsenyenisey) | Günün verisi doğru listeleniyor |
+| Asistan (Claude + çevrimdışı ayrıştırıcı) | Ahsen Yenisey (@ahsenyenisey) | "Yarın 15:00 dişçi" → hatırlatma oluşuyor |
+| Notlar modülü + yedekleme | Emine Ersöz (@erszemine) | CRUD + kamera/galeri + JSON dışa/içe aktarım |
+| Hatırlatmalar modülü | Hacer Cansevdi (@hacer00) | Bildirim gerçek cihazda geliyor |
+| Süreçler modülü + Ayarlar | Huriser Ergün (@Hurisser) | Adım takibi, ilerleme çubuğu, ayarların kalıcılığı |
+| Tanıtım (YouTube + blog) | Emine Ersöz (@erszemine) | Linkler ilerleme raporunda |
+| Haftalık raporlar, sunumlar | Huriser Ergün (@Hurisser) + Ahsen Yenisey (@ahsenyenisey) | docs/ altında |
 
 ## 4. Çalışma Kuralları
 

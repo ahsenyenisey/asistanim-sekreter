@@ -12,10 +12,10 @@ tabanı üzerine çalışmak zorunda kalmaz.
 
 | Sıra | Üye | Modül | Eklenen dosyalar | Güncellenen dosyalar |
 |---|---|---|---|---|
-| 1 | Ahsen | Çekirdek | `lib/db/*`, `lib/theme/*`, `lib/widgets/*`, `lib/utils/*`, `lib/services/{ai,actions,notification,secure_store,speech}_service.dart`, `lib/screens/{today,assistant}_screen.dart`, `test/*`, `android/`, `ios/`, `docs/` | – |
-| 2 | Üye 2 | Notlar & Yedekleme | `lib/screens/notes_screen.dart`, `lib/screens/note_editor_screen.dart`, `lib/services/backup_service.dart` | `lib/main.dart`, `lib/widgets/root_tabs.dart` |
-| 3 | Üye 3 | Hatırlatmalar | `lib/screens/reminders_screen.dart`, `lib/screens/reminder_editor_screen.dart` | `lib/main.dart`, `lib/widgets/root_tabs.dart` |
-| 4 | Üye 4 | Süreçler & Ayarlar | `lib/screens/processes_screen.dart`, `lib/screens/process_detail_screen.dart`, `lib/screens/settings_screen.dart` | `lib/main.dart`, `lib/widgets/root_tabs.dart` |
+| 1 | Ahsen Yenisey (@ahsenyenisey) | Çekirdek | `lib/db/*`, `lib/theme/*`, `lib/widgets/*`, `lib/utils/*`, `lib/services/{ai,actions,notification,secure_store,speech}_service.dart`, `lib/screens/{today,assistant}_screen.dart`, `test/*`, `android/`, `ios/`, `docs/` | – |
+| 2 | Emine Ersöz (@erszemine) | Notlar & Yedekleme | `lib/screens/notes_screen.dart`, `lib/screens/note_editor_screen.dart`, `lib/services/backup_service.dart` | `lib/main.dart`, `lib/widgets/root_tabs.dart` |
+| 3 | Hacer Cansevdi (@hacer00) | Hatırlatmalar | `lib/screens/reminders_screen.dart`, `lib/screens/reminder_editor_screen.dart` | `lib/main.dart`, `lib/widgets/root_tabs.dart` |
+| 4 | Huriser Ergün (@Hurisser) | Süreçler & Ayarlar | `lib/screens/processes_screen.dart`, `lib/screens/process_detail_screen.dart`, `lib/screens/settings_screen.dart` | `lib/main.dart`, `lib/widgets/root_tabs.dart` |
 
 `lib/main.dart` ve `lib/widgets/root_tabs.dart` dosyaları her aşamada yeni
 ekranın rotasını ve alt sekmesini eklemek için güncellenir. Çakışma yaşanmaması

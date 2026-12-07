@@ -6,8 +6,8 @@
 | **Ders** | Mobil Programlama (2026 Güz) |
 | **Proje adı** | Asistanım – Kişisel Sekreter AI |
 | **Seçilen konu** | "Kişisel Sekreter: AI destekli, kişinin günlük yaptığı işlerle alakalı not alan, hatırlatma yapan ve prosesleri yürüten uygulama" |
-| **Proje yürütücüsü** | Ahsen Yenisey |
-| **Ekip** | 4 kişi (bkz. 02-Ekip-Organizasyon-Semasi.md) |
+| **Proje yürütücüsü** | Ahsen Yenisey (@ahsenyenisey) |
+| **Ekip** | Ahsen Yenisey (@ahsenyenisey), Emine Ersöz (@erszemine), Hacer Cansevdi (@hacer00), Huriser Ergün (@Hurisser) |
 | **GitHub** | https://github.com/ahsenyenisey/asistanim-sekreter |
 | **Platform** | Android + iOS (Flutter / Dart) |
 | **Doküman sürümü** | v1.2 – 16 Ekim 2026 |

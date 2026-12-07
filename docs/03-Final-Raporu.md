@@ -7,7 +7,11 @@ Asistanım; not alma, hatırlatma ve çok adımlı süreç takibini doğal dil a
 
 ## 2. Proje Bilgileri
 - Ders: Mobil Programlama, 2026 Güz
-- Ekip: Ahsen Yenisey (Proje Yürütücüsü, tüm roller)
+- Ekip:
+  - Üye 1: Ahsen Yenisey (@ahsenyenisey) — Proje Yürütücüsü, çekirdek ve mimari
+  - Üye 2: Emine Ersöz (@erszemine) — Notlar ve Yedekleme, Halkla İlişkiler
+  - Üye 3: Hacer Cansevdi (@hacer00) — Hatırlatmalar, Test & Kalite
+  - Üye 4: Huriser Ergün (@Hurisser) — Süreçler ve Ayarlar, Dokümantasyon
 - Repo: https://github.com/ahsenyenisey/asistanim-sekreter
 
 ## 3. Kapsam ve Gerçekleşme
