@@ -97,11 +97,19 @@ class _ReminderEditorScreenState extends State<ReminderEditorScreen> {
     }
     setState(() => _saving = true);
     try {
+      final granted = await _notifications.ensurePermission();
+      if (!granted && mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Bildirim izni yok: hatırlatma kaydedilecek ama bildirim gönderilemeyecek.')));
+      }
+      await _notifications.cancel(_existingNotificationId);
+      final notificationId = await _notifications.scheduleReminder(_titleCtrl.text.trim(), _bodyCtrl.text.trim(), _due);
       if (_reminderId == null) {
         await _repo.createReminder(
           title: _titleCtrl.text.trim(),
           body: _bodyCtrl.text.trim(),
           dueAt: _due.toIso8601String(),
+          notificationId: notificationId,
         );
       } else {
         await _repo.updateReminder(
@@ -109,7 +117,7 @@ class _ReminderEditorScreenState extends State<ReminderEditorScreen> {
           title: _titleCtrl.text.trim(),
           body: _bodyCtrl.text.trim(),
           dueAt: _due.toIso8601String(),
-          notificationId: _existingNotificationId,
+          notificationId: notificationId,
         );
       }
       if (mounted) context.pop();
@@ -141,6 +149,7 @@ class _ReminderEditorScreenState extends State<ReminderEditorScreen> {
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
+    final inPast = isOverdue(_due.toIso8601String());
     return Scaffold(
       appBar: AppBar(
         title: Text(_isNew ? 'Yeni Hatırlatma' : 'Hatırlatmayı Düzenle'),
@@ -183,6 +192,13 @@ class _ReminderEditorScreenState extends State<ReminderEditorScreen> {
                       Expanded(child: AppButton(title: 'Yarın 09:00', variant: AppButtonVariant.secondary, onPressed: () => _quick(null))),
                     ],
                   ),
+                  if (inPast) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    AppCard(
+                      background: c.warningSoft,
+                      child: Text('Seçilen zaman geçmişte. Kayıt yapılır ama bildirim planlanmaz.', style: TextStyle(color: c.warning)),
+                    ),
+                  ],
                   const SizedBox(height: AppSpacing.md),
                   AppButton(title: 'Kaydet', icon: Icons.alarm, loading: _saving, onPressed: _save),
                 ],
