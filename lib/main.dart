@@ -5,6 +5,8 @@ import 'db/app_database.dart';
 import 'screens/assistant_screen.dart';
 import 'screens/note_editor_screen.dart';
 import 'screens/notes_screen.dart';
+import 'screens/reminder_editor_screen.dart';
+import 'screens/reminders_screen.dart';
 import 'screens/today_screen.dart';
 import 'services/notification_service.dart';
 import 'theme/app_theme.dart';
@@ -31,6 +33,7 @@ final appRouter = GoRouter(
       routes: [
         GoRoute(path: '/', builder: (context, state) => const TodayScreen()),
         GoRoute(path: '/notlar', builder: (context, state) => const NotesScreen()),
+        GoRoute(path: '/hatirlatmalar', builder: (context, state) => const RemindersScreen()),
         GoRoute(path: '/asistan', builder: (context, state) => const AssistantScreen()),
       ],
     ),
@@ -38,6 +41,11 @@ final appRouter = GoRouter(
       path: '/not/:id',
       parentNavigatorKey: _rootNavigatorKey,
       builder: (context, state) => NoteEditorScreen(id: state.pathParameters['id']!),
+    ),
+    GoRoute(
+      path: '/hatirlatma/:id',
+      parentNavigatorKey: _rootNavigatorKey,
+      builder: (context, state) => ReminderEditorScreen(id: state.pathParameters['id']!),
     ),
   ],
 );
