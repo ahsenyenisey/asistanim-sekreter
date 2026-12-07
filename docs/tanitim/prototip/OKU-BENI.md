@@ -28,3 +28,10 @@ Uygulamanın kendi çizim katmanı (`RepaintBoundary`) PNG'ye yazdırılarak, 39
 mantıksal boyutta (1170×2532 piksel, iPhone oranı) alındı. Araç, her ekranda
 arka arkaya alınan kareler aynı çıkana kadar bekler; böylece veritabanından
 yüklenen içerik ekrana oturmadan görüntü alınmaz.
+
+## Proje ekibi
+
+- Üye 1: Ahsen Yenisey — [@ahsenyenisey](https://github.com/ahsenyenisey)
+- Üye 2: Emine Ersöz — [@erszemine](https://github.com/erszemine)
+- Üye 3: Hacer Cansevdi — [@hacer00](https://github.com/hacer00)
+- Üye 4: Huriser Ergün — [@Hurisser](https://github.com/Hurisser)
