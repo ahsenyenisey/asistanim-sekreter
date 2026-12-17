@@ -82,7 +82,7 @@ Asıl ders teknik değildi: bir kişinin çözdüğü sorunun ekibin geri kalan�
 
 ## Sonuç
 
-4664 satır, 36 commit, dört katkıda bulunan. Kodun tamamı açık:
+Projeyi dört kişi geliştirdik: Ahsen Yenisey, Emine Ersöz, Hacer Cansevdi ve Huriser Ergün. Kodun tamamı açık:
 
 **[github.com/ahsenyenisey/asistanim-sekreter](https://github.com/ahsenyenisey/asistanim-sekreter)**
 
