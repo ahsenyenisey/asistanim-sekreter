@@ -45,11 +45,19 @@ class _AssistantScreenState extends State<AssistantScreen> {
   @override
   void initState() {
     super.initState();
+    // Gönder düğmesi kutu boşken kapalıdır; yazdıkça açılması için
+    // metin değiştiğinde bu widget'ın yeniden çizilmesi gerekir.
+    _inputCtrl.addListener(_onInputChanged);
     _load();
+  }
+
+  void _onInputChanged() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    _inputCtrl.removeListener(_onInputChanged);
     _inputCtrl.dispose();
     _scrollCtrl.dispose();
     super.dispose();
