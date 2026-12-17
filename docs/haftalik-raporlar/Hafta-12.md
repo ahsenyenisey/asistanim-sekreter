@@ -28,7 +28,7 @@
 
 ## Tanıtım faaliyetleri
 
-- Blog yazısı yayıma hazırlandı; yayımlanınca bağlantısı proje raporunun "Proje Bağlantıları" bölümüne eklenecek.
+- Blog yazısı Medium'da yayımlandı: [Düşündüğün gibi yaz, gerisini asistan halletsin](https://medium.com/@ahsenyeuisei/d%C3%BC%C5%9F%C3%BCnd%C3%BC%C4%9F%C3%BCn-gibi-yaz-gerisini-asistan-halletsin-97d417c4cd00). Bağlantı proje raporunun "Proje Bağlantıları" bölümüne eklendi.
 - YouTube tanıtım videosu senaryosu hazır, çekim aşamasında.
 - Tıklanabilir prototip ve altyazılı prototip videosu `docs/tanitim/` klasöründe hazır.
 
@@ -37,6 +37,6 @@
 | Üye | Görev | Durum |
 |---|---|---|
 | Ahsen Yenisey | Uçtan uca test, hata düzeltmeleri, proje raporu, sunum metinleri | Tamamlandı |
-| Emine Ersöz | Blog yazısı ve tanıtım videosu | Devam ediyor |
+| Emine Ersöz | Blog yazısı ve tanıtım videosu | Blog yayımlandı, video devam ediyor |
 | Hacer Cansevdi | Cihaz testleri ve kalite kontrolleri | Devam ediyor |
 | Huriser Ergün | Ekran görüntüleri, sunum dosyaları | Tamamlandı |

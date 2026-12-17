@@ -2,6 +2,8 @@
 
 *İstanbul Üniversitesi-Cerrahpaşa, Mobil Programlama dönem projesi · Aralık 2026*
 
+**Yayımlandığı yer:** [Medium](https://medium.com/@ahsenyeuisei/d%C3%BC%C5%9F%C3%BCnd%C3%BC%C4%9F%C3%BCn-gibi-yaz-gerisini-asistan-halletsin-97d417c4cd00) — 17 Aralık 2026
+
 **Proje ekibi:** Ahsen Yenisey ([@ahsenyenisey](https://github.com/ahsenyenisey)) · Emine Ersöz ([@erszemine](https://github.com/erszemine)) · Hacer Cansevdi ([@hacer00](https://github.com/hacer00)) · Huriser Ergün ([@Hurisser](https://github.com/Hurisser))
 
 Bir dönem boyunca dört kişi, Flutter ile **Asistanım** adında bir kişisel sekreter uygulaması geliştirdik. Bu yazıda uygulamanın ne yaptığını, hangi kararları neden aldığımızı ve en çok vakit kaybettiğimiz hataları anlatıyoruz — özellikle sonuncusunu, çünkü en öğretici kısım orasıydı.
