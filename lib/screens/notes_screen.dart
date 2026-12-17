@@ -31,7 +31,11 @@ class _NotesScreenState extends State<NotesScreen> {
 
   Future<void> _reload() async {
     final next = _repo.listNotes(search: _searchCtrl.text);
-    setState(() => _future = next);
+    // Ok fonksiyon atanan Future'ı döndürür; setState bunu hata sayıp
+    // yeniden çizimi iptal eder. Bu yüzden blok gövde kullanılır.
+    setState(() {
+      _future = next;
+    });
     await next;
   }
 

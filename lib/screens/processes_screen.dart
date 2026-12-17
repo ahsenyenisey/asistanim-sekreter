@@ -29,7 +29,11 @@ class _ProcessesScreenState extends State<ProcessesScreen> {
 
   Future<void> _reload() async {
     final next = _repo.listProcesses(status: _filter);
-    setState(() => _future = next);
+    // Ok fonksiyon atanan Future'ı döndürür; setState bunu hata sayıp
+    // yeniden çizimi iptal eder. Bu yüzden blok gövde kullanılır.
+    setState(() {
+      _future = next;
+    });
     await next;
   }
 
@@ -69,6 +73,11 @@ class _ProcessesScreenState extends State<ProcessesScreen> {
                   const SizedBox(width: AppSpacing.sm),
                   _FilterButton(label: 'Biten', active: _filter == ProcessStatus.done, onTap: () {
                     setState(() => _filter = ProcessStatus.done);
+                    _reload();
+                  }),
+                  const SizedBox(width: AppSpacing.sm),
+                  _FilterButton(label: 'Arşiv', active: _filter == ProcessStatus.archived, onTap: () {
+                    setState(() => _filter = ProcessStatus.archived);
                     _reload();
                   }),
                   const SizedBox(width: AppSpacing.sm),
